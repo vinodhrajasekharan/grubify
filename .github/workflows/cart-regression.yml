@@ -1,0 +1,16 @@
+name: Cart memory regression
+on:
+  pull_request:
+  push:
+    branches: ['codex/fix-cart-analytics-retention']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet run --project tests/CartMemoryRegression/CartMemoryRegression.csproj --configuration Release
